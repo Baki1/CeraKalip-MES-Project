@@ -1,0 +1,83 @@
+@model IEnumerable<CeraKurumsal.Models.IsEmirleri>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ProjeKodu)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MusteriAdi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsAdi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Aciklama)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Oncelik)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Durum)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BaslangicTarihi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlanlananBitisTarihi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OlusturanPersonel)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProjeKodu)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MusteriAdi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsAdi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Aciklama)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Oncelik)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Durum)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BaslangicTarihi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlanlananBitisTarihi)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OlusturanPersonel.PersonelId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IsId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IsId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IsId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

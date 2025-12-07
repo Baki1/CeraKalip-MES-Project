@@ -1,0 +1,74 @@
+@model CeraKurumsal.Models.IsEmirleri
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>IsEmirleri</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="IsId" />
+            <div class="form-group">
+                <label asp-for="ProjeKodu" class="control-label"></label>
+                <input asp-for="ProjeKodu" class="form-control" />
+                <span asp-validation-for="ProjeKodu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MusteriAdi" class="control-label"></label>
+                <input asp-for="MusteriAdi" class="form-control" />
+                <span asp-validation-for="MusteriAdi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IsAdi" class="control-label"></label>
+                <input asp-for="IsAdi" class="form-control" />
+                <span asp-validation-for="IsAdi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Aciklama" class="control-label"></label>
+                <input asp-for="Aciklama" class="form-control" />
+                <span asp-validation-for="Aciklama" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Oncelik" class="control-label"></label>
+                <input asp-for="Oncelik" class="form-control" />
+                <span asp-validation-for="Oncelik" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Durum" class="control-label"></label>
+                <input asp-for="Durum" class="form-control" />
+                <span asp-validation-for="Durum" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BaslangicTarihi" class="control-label"></label>
+                <input asp-for="BaslangicTarihi" class="form-control" />
+                <span asp-validation-for="BaslangicTarihi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlanlananBitisTarihi" class="control-label"></label>
+                <input asp-for="PlanlananBitisTarihi" class="form-control" />
+                <span asp-validation-for="PlanlananBitisTarihi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OlusturanPersonelId" class="control-label"></label>
+                <select asp-for="OlusturanPersonelId" class="form-control" asp-items="ViewBag.OlusturanPersonelId"></select>
+                <span asp-validation-for="OlusturanPersonelId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
